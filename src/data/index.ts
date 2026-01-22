@@ -1,6 +1,6 @@
 import type { Terminal } from "../models/Hero";
 import type { NavItemProps } from "../models/Navbar";
-
+import type { FooterSection } from "../models/footer";
 
 import image1 from "../assets/images/bus.png";
 import image2 from "../assets/images/humans.png";
@@ -53,4 +53,39 @@ export const NextDestinationImages: ImageItem[] = [
       "h-75 md:h-105 w-60 md:w-80 min-[1800px]:h-[480px] min-[1800px]:w-96 object-cover shrink-0 rounded-4xl mb-4 md:mb-10 min-[1800px]:mb-12",
   },
 ];
+
+export const footerSections: FooterSection[] = [
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Bus Terminals", href: "/terminals" },
+      { label: "Become an Ambassador", href: "/ambassador" },
+      { label: "Become a Captain", href: "/captain" },
+    ],
+  },
+  {
+    title: "Experience",
+    links: [
+      { label: "Travel and Tours", href: "/travel-tours" },
+      { label: "Safety", href: "/safety" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "FAQs", href: "/faqs" },
+    ],
+  },
+  {
+    title: "Terms",
+    links: [
+      { label: "Privacy & policy", href: "/privacy" },
+      { label: "Terms & Condition", href: "/terms" },
+      { label: "Luggage Allowance", href: "/luggage" },
+    ],
+  },
+];
+
+export const socialLinks = [
+  { name: "Twitter", href: "https://twitter.com", icon: "twitter" },
+  { name: "Facebook", href: "https://facebook.com", icon: "facebook" },
+  { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
+] as const;
 
