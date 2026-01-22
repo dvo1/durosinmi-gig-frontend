@@ -1,10 +1,12 @@
 import React from "react";
+import connector from "../../../assets/images/connector.png";
 
 interface InfoCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
   togglePosition?: "left" | "right";
+  connectorPosition?: "left" | "right";
 }
 
 const InfoCard: React.FC<InfoCardProps> = ({
@@ -12,23 +14,40 @@ const InfoCard: React.FC<InfoCardProps> = ({
   title,
   description,
   togglePosition = "left",
+  connectorPosition,
 }) => {
   return (
-    <div className="bg-text-dark rounded-2xl p-4 w-[160px] md:w-[180px]">
-      <div className="bg-white rounded-lg w-10 h-10 flex items-center justify-center mb-3">
-        {icon}
-      </div>
-      <h4 className="text-white font-semibold text-sm mb-1">{title}</h4>
-      <p className="text-gray-400 text-xs mb-3">{description}</p>
-      <div
-        className={`flex items-center ${togglePosition === "right" ? "justify-end" : "justify-start"}`}
-      >
-        <div className="w-10 h-5 bg-gray-600 rounded-full relative">
-          <span
-            className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
-              togglePosition === "right" ? "right-0.5" : "left-0.5"
-            }`}
-          />
+    <div className="relative">
+      {/* Connector */}
+      {connectorPosition && (
+        <img
+          src={connector}
+          alt=""
+          className={`absolute top-1/2 -translate-y-1/2 w-12 md:w-16 ${
+            connectorPosition === "right"
+              ? "left-full"
+              : "right-full rotate-180"
+          }`}
+        />
+      )}
+      <div className="bg-mobile-dark-bg rounded-2xl p-4 w-[160px] md:w-[180px]">
+        <div className="bg-white rounded-lg w-10 h-10 flex items-center justify-center mb-3">
+          {icon}
+        </div>
+        <h4 className="text-white font-semibold text-sm mb-1">{title}</h4>
+        <p className="text-gray-400 text-xs mb-3">{description}</p>
+        <div
+          className={`flex items-center ${
+            togglePosition === "right" ? "justify-end" : "justify-start"
+          }`}
+        >
+          <div className="w-10 h-5 bg-gray-600 rounded-full relative">
+            <span
+              className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                togglePosition === "right" ? "right-0.5" : "left-0.5"
+              }`}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -89,100 +108,41 @@ const PaymentIcon = () => (
 const MobileContent = () => {
   return (
     <div className="relative flex justify-center items-center py-8 md:py-12 px-4">
-      {/* Left side cards */}
-      <div className="hidden md:flex flex-col gap-6 absolute left-[5%] lg:left-[10%] xl:left-[15%]">
+     
+      <div className="bg-mobile-dark-bg rounded-[24px] w-[280px] md:w-[490px] h-[400px] md:h-[600px]" />
+
+      {/* Left Cards */}
+      <div className="hidden md:block absolute left-[12%] 2xl:left-[25%] top-24">
         <InfoCard
           icon={<BusIcon />}
           title="Select a Bus"
           description="Toggle this to show you how to select a bus"
           togglePosition="left"
+          connectorPosition="right"
         />
+      </div>
+      <div className="hidden md:block absolute left-[12%] 2xl:left-[25%] bottom-40">
         <InfoCard
           icon={<SeatIcon />}
           title="Book a Seat"
           description="Toggle this to show you how to select a seat"
           togglePosition="left"
+          connectorPosition="right"
         />
       </div>
 
-      {/* Phone Frame */}
-      <div className="relative">
-        {/* Phone outer frame */}
-        <div className="bg-text-dark rounded-[40px] md:rounded-[50px] p-2 md:p-3 shadow-2xl">
-          {/* Phone inner bezel */}
-          <div className="bg-text-dark rounded-[32px] md:rounded-[42px] p-1">
-            {/* Phone screen */}
-            <div className="bg-white rounded-[28px] md:rounded-[38px] w-[220px] md:w-[280px] h-[440px] md:h-[560px] overflow-hidden relative">
-              {/* Status bar */}
-              <div className="flex justify-center items-center pt-2">
-                <span className="text-xs text-text-dark font-medium">08:00</span>
-              </div>
-
-              {/* Screen content placeholder */}
-              <div className="p-4 h-full">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="text-gray-400">&lt;</span>
-                  <span className="text-sm font-medium text-text-dark">Book a Seat</span>
-                </div>
-
-                {/* Form placeholder */}
-                <div className="space-y-4">
-                  <div className="border border-gray-200 rounded-lg p-3">
-                    <p className="text-xs text-gray-500">Where are you travelling to?</p>
-                    <p className="text-sm text-primary">Imo =&gt; Owerri</p>
-                  </div>
-                  <div className="border border-gray-200 rounded-lg p-3">
-                    <p className="text-xs text-gray-500">Where are you travelling from?</p>
-                    <p className="text-sm text-primary">Lagos =&gt; Jibowu</p>
-                  </div>
-                  <div className="border border-gray-200 rounded-lg p-3">
-                    <p className="text-xs text-gray-500">Type of Trip</p>
-                    <div className="flex gap-4 mt-1">
-                      <label className="flex items-center gap-1">
-                        <span className="w-3 h-3 rounded-full border-4 border-primary"></span>
-                        <span className="text-xs">One Way</span>
-                      </label>
-                      <label className="flex items-center gap-1">
-                        <span className="w-3 h-3 rounded-full border border-gray-300"></span>
-                        <span className="text-xs text-gray-400">Round Trip</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="border border-gray-200 rounded-lg p-3">
-                    <p className="text-xs text-gray-500">When are you travelling?</p>
-                    <p className="text-sm text-text-dark">20th February, 2022</p>
-                  </div>
-                </div>
-
-                {/* Continue button */}
-                <button className="w-full bg-primary text-white py-3 rounded-lg mt-6 text-sm font-medium">
-                  Continue
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Phone chin/stand */}
-        <div className="flex justify-center">
-          <div className="w-16 md:w-20 h-16 md:h-20 bg-text-dark rounded-b-3xl" />
-        </div>
-        <div className="flex justify-center -mt-1">
-          <div className="w-24 md:w-32 h-2 bg-text-dark rounded-b-lg" />
-        </div>
-      </div>
-
-      {/* Right side card */}
-      <div className="hidden md:block absolute right-[5%] lg:right-[10%] xl:right-[15%]">
+      {/* Right Card */}
+      <div className="hidden md:block absolute right-[12%] 2xl:right-[25%] top-1/2 -translate-y-1/2">
         <InfoCard
           icon={<PaymentIcon />}
           title="Make Payment"
           description="Toggle this to show you how to make payment"
           togglePosition="right"
+          connectorPosition="left"
         />
       </div>
 
-      {/* Mobile view - cards below */}
+      {/* Mobile View Cards */}
       <div className="md:hidden absolute -bottom-48 left-0 right-0 flex justify-center gap-4 flex-wrap px-4">
         <InfoCard
           icon={<BusIcon />}

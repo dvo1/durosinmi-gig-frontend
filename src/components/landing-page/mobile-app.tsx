@@ -19,11 +19,10 @@ const MobileApp = () => {
 
       <div className="flex justify-center">
         <div className="w-[280px]">
-          {/* Tabs */}
           <div className="flex">
             <button
               onClick={() => setActiveTab(MobileEnumTab.BOOKINGS)}
-              className={`w-1/2 text-center text-base font-medium transition-colors ${
+              className={`w-1/2 cursor-pointer text-center text-base font-medium transition-colors ${
                 activeTab === MobileEnumTab.BOOKINGS ? "text-text-dark" : "text-gray-500"
               }`}
             >
@@ -32,7 +31,7 @@ const MobileApp = () => {
 
             <button
               onClick={() => setActiveTab(MobileEnumTab.HIRE)}
-              className={`w-1/2 text-center text-base font-medium transition-colors ${
+              className={`w-1/2 cursor-pointer text-center text-base font-medium transition-colors ${
                 activeTab === MobileEnumTab.HIRE
                   ? "text-text-dark"
                   : "text-gray-500"
