@@ -1,12 +1,23 @@
 import type { Terminal } from "../models/Hero";
 import type { NavItemProps } from "../models/Navbar";
 import type { FooterSection } from "../models/footer";
+import type { SidebarItem } from "../models/sidebar";
 
 import image1 from "../assets/images/bus.png";
 import image2 from "../assets/images/humans.png";
 import image3 from "../assets/images/woman1.png";
 import image4 from "../assets/images/woman2.png";
 import type { ImageItem } from "../models/next-destination";
+
+import {
+  LocationLogo,
+  HouseLogo,
+  WalletSidebarLogo,
+  RideSidebarLogo,
+  ProfileSidebarLogo,
+  SettingsSidebarLogo,
+  LogoutSidebarLogo,
+} from "../components/svg/wallet-icons";
 
 export const navItems: NavItemProps[] = [
   { label: "Move Freely", hasDropdown: true },
@@ -88,4 +99,50 @@ export const socialLinks = [
   { name: "Facebook", href: "https://facebook.com", icon: "facebook" },
   { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
 ] as const;
+
+export const sidebarItems: SidebarItem[] = [
+  {
+    id: "explore",
+    label: "Explore",
+    path: "/explore",
+    icon: LocationLogo,
+  },
+  {
+    id: "bookings",
+    label: "Bookings",
+    path: "/bookings",
+    icon: HouseLogo,
+  },
+  {
+    id: "wallet",
+    label: "Wallet",
+    path: "/wallet",
+    icon: WalletSidebarLogo,
+  },
+  {
+    id: "rides",
+    label: "Rides",
+    path: "/rides",
+    icon: RideSidebarLogo,
+  },
+  {
+    id: "profile",
+    label: "Profile",
+    path: "/profile",
+    icon: ProfileSidebarLogo,
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    path: "/settings",
+    icon: SettingsSidebarLogo,
+  },
+];
+
+export const sidebarLogoutItem: SidebarItem = {
+  id: "logout",
+  label: "Logout",
+  path: "/logout",
+  icon: LogoutSidebarLogo,
+};
 

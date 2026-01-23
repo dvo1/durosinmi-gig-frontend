@@ -99,13 +99,13 @@ const MobileContent = () => {
               </div>
 
               {/* Connector */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-full flex flex-col items-center">
+              <div className="absolute  left-1/2 -translate-x-1/2 top-full flex flex-col items-center">
                 <img src={connector2} alt="" className="w-6" />
                 <div className="w-4 h-60 bg-mobile-dark-bg -mt-px" />
               </div>
             </div>
 
-            <div className="absolute left-[12%] 2xl:left-[25%] top-16">
+            <div className="absolute left-[12%]  2xl:left-[25%] top-16 z-50">
               <InfoCard
                 icon={<BusIcon />}
                 title="Select a Bus"
@@ -114,7 +114,7 @@ const MobileContent = () => {
               />
             </div>
 
-            <div className="absolute left-[12%] 2xl:left-[25%] bottom-20">
+            <div className="absolute left-[12%]  2xl:left-[25%] bottom-20 z-50">
               <InfoCard
                 icon={<SeatIcon />}
                 title="Book a Seat"
@@ -123,7 +123,7 @@ const MobileContent = () => {
               />
             </div>
 
-            <div className="absolute right-[12%] 2xl:right-[25%] top-1/2 -translate-y-1/2">
+            <div className="absolute right-[12%] 2xl:right-[25%] z-50 top-1/2 -translate-y-1/2">
               <InfoCard
                 icon={<PaymentIcon />}
                 title="Make Payment"
@@ -155,7 +155,7 @@ const MobileContent = () => {
               className="absolute z-30 -top-20 left-1/2 -translate-x-1/2 w-[100px]"
             />
 
-            <div className="absolute z-20 left-40 lg:left-55 2xl:left-125 bottom-90">
+            <div className="absolute z-20 left-40  lg:left-55 2xl:left-125 bottom-90">
               <span className="inline-block bg-gray-700 text-white text-xs font-medium px-4 py-2 rounded-lg mb-4">
                 For our mobile customers
               </span>
@@ -185,6 +185,49 @@ const MobileContent = () => {
             alt="Mobile app preview"
             className="h-[90%] object-contain"
           />
+        </div>
+
+        {/* Second Board Section - Mobile/Tablet */}
+        <div className="w-full max-w-md mt-8">
+
+          <div className="flex flex-col items-center mb-6">
+            <img
+              src={man}
+              alt="User avatar"
+              className="w-16 sm:w-20 mb-4"
+            />
+            <span className="inline-block bg-gray-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg mb-2">
+              For our mobile customers
+            </span>
+            <h3 className="font-secondary font-bold text-xl sm:text-2xl text-mobile-dark-bg text-center">
+              Revolutionizing Aviation in Nigeria
+            </h3>
+          </div>
+
+          <div className="flex justify-center">
+            <div className="bg-mobile-dark-bg rounded-3xl py-8 px-10 flex items-center justify-center">
+              <img
+                src={mobile2}
+                alt="Mobile app preview"
+                className="h-80 sm:h-96"
+              />
+            </div>
+          </div>
+
+
+          {/* <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {["Book a flight", "Search", "Select", "Pay"].map((step, index) => (
+              <div
+                key={step}
+                className="flex items-center gap-2 bg-mobile-dark-bg/80 backdrop-blur-sm px-3 py-2 rounded-full"
+              >
+                <span className="w-5 h-5 bg-primary/20 text-primary text-xs font-bold rounded-full flex items-center justify-center">
+                  {index + 1}
+                </span>
+                <span className="text-white text-xs sm:text-sm">{step}</span>
+              </div>
+            ))}
+          </div> */}
         </div>
       </div>
     </>

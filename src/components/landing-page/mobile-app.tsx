@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { MobileEnumTab, type EnumTab } from "../../enums";
 import MobileContent from "../screens/mobile/mobile-content";
