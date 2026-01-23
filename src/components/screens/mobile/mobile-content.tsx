@@ -1,8 +1,13 @@
 import React, { useState } from "react";
 import connector from "../../../assets/images/connector.png";
+import connector2 from "../../../assets/images/connector2.png";
 import { PaymentIcon, SeatIcon, BusIcon } from "../../svg/mobile-icons";
 import type { InfoCardProps } from "../../../models/mobile-app";
 import mobile from "../../../assets/images/mobile.png";
+import mobile2 from "../../../assets/images/mobile2.png";
+import man from "../../../assets/images/man.png";
+import board from "../../../assets/images/board.png";
+import BoardSteps from "./board-steps";
 
 const InfoCard: React.FC<InfoCardProps> = ({
   icon,
@@ -39,13 +44,13 @@ const InfoCard: React.FC<InfoCardProps> = ({
         <h4 className="text-white font-semibold text-sm mb-1">{title}</h4>
         <p className="text-gray-400 text-xs mb-3">{description}</p>
         <div
-          className={`flex items-center ${
+          className={`flex ${
             togglePosition === "right" ? "justify-end" : "justify-start"
           }`}
         >
           <button
             onClick={handleToggle}
-            className={`w-10 h-5 rounded-full relative transition-colors cursor-pointer ${
+            className={`w-10 h-5 rounded-full relative transition-colors ${
               isToggled ? "bg-primary" : "bg-gray-600"
             }`}
           >
@@ -61,10 +66,10 @@ const InfoCard: React.FC<InfoCardProps> = ({
   );
 };
 
-const MobileInfoCardSmall: React.FC<{ icon: React.ReactNode; title: string }> = ({
-  icon,
-  title,
-}) => {
+const MobileInfoCardSmall: React.FC<{
+  icon: React.ReactNode;
+  title: string;
+}> = ({ icon, title }) => {
   return (
     <div className="flex items-center gap-3 bg-mobile-dark-bg rounded-xl px-4 py-3">
       <div className="bg-white rounded-lg w-8 h-8 flex items-center justify-center shrink-0">
@@ -78,63 +83,107 @@ const MobileInfoCardSmall: React.FC<{ icon: React.ReactNode; title: string }> = 
 const MobileContent = () => {
   return (
     <>
-  
-      <div className="hidden lg:block relative py-8 md:py-12 px-4">
-        <div className="flex justify-center items-center">
-          <div className="relative bg-mobile-dark-bg rounded-[24px] w-[490px] h-[600px] overflow-hidden flex items-center justify-center">
+   
+      <div className="hidden lg:block relative py-12 px-4">
+        <div className="flex flex-col items-center">
+
+          <div className="relative flex justify-center w-full mb-64">
+
+            <div className="relative z-10">
+              <div className="bg-mobile-dark-bg rounded-[24px] w-[490px] h-[600px] flex items-center justify-center">
+                <img
+                  src={mobile}
+                  alt="Mobile app preview"
+                  className="h-[90%] object-contain"
+                />
+              </div>
+
+              {/* Connector */}
+              <div className="absolute left-1/2 -translate-x-1/2 top-full flex flex-col items-center">
+                <img src={connector2} alt="" className="w-6" />
+                <div className="w-4 h-60 bg-mobile-dark-bg -mt-px" />
+              </div>
+            </div>
+
+            <div className="absolute left-[12%] 2xl:left-[25%] top-16">
+              <InfoCard
+                icon={<BusIcon />}
+                title="Select a Bus"
+                description="Toggle this to show you how to select a bus"
+                connectorPosition="right"
+              />
+            </div>
+
+            <div className="absolute left-[12%] 2xl:left-[25%] bottom-20">
+              <InfoCard
+                icon={<SeatIcon />}
+                title="Book a Seat"
+                description="Toggle this to show you how to select a seat"
+                connectorPosition="right"
+              />
+            </div>
+
+            <div className="absolute right-[12%] 2xl:right-[25%] top-1/2 -translate-y-1/2">
+              <InfoCard
+                icon={<PaymentIcon />}
+                title="Make Payment"
+                description="Toggle this to show you how to make payment"
+                togglePosition="right"
+                connectorPosition="left"
+              />
+            </div>
+          </div>
+
+       
+          <div className="relative w-full flex justify-center">
+            {/* second board */}
             <img
-              src={mobile}
-              alt="Mobile app preview"
-              className="h-[90%] w-auto object-contain"
+              src={board}
+              alt="Board preview"
+              className="relative z-10 w-[1000px] rounded-[24px]"
             />
-          </div>
 
-          <div className="absolute left-[12%] 2xl:left-[25%] top-24">
-            <InfoCard
-              icon={<BusIcon />}
-              title="Select a Bus"
-              description="Toggle this to show you how to select a bus"
-              togglePosition="left"
-              connectorPosition="right"
+            <img
+              src={mobile2}
+              alt="Mobile overlay"
+              className="absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[85%]"
             />
-          </div>
-          <div className="absolute left-[12%] 2xl:left-[25%] bottom-40">
-            <InfoCard
-              icon={<SeatIcon />}
-              title="Book a Seat"
-              description="Toggle this to show you how to select a seat"
-              togglePosition="left"
-              connectorPosition="right"
-            />
-          </div>
 
-          <div className="absolute right-[12%] 2xl:right-[25%] top-1/2 -translate-y-1/2">
-            <InfoCard
-              icon={<PaymentIcon />}
-              title="Make Payment"
-              description="Toggle this to show you how to make payment"
-              togglePosition="right"
-              connectorPosition="left"
+            <img
+              src={man}
+              alt="User avatar"
+              className="absolute z-30 -top-20 left-1/2 -translate-x-1/2 w-[100px]"
             />
+
+            <div className="absolute z-20 left-40 lg:left-55 2xl:left-125 bottom-90">
+              <span className="inline-block bg-gray-700 text-white text-xs font-medium px-4 py-2 rounded-lg mb-4">
+                For our mobile customers
+              </span>
+              <h3 className="font-secondary font-bold text-2xl text-white">
+                Revolutionizing <br /> Aviation in Nigeria
+              </h3>
+            </div>
+
+            <div className="absolute z-20 right-50 lg:right-55 2xl:right-130 top-1/2 -translate-y-1/2">
+              <BoardSteps />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile/Tablet screen */}
+      {/* this is for MOBILE / TABLET responsiveness */}
       <div className="lg:hidden flex flex-col gap-7 items-center px-4 py-6">
-
         <div className="flex flex-wrap justify-center gap-3">
           <MobileInfoCardSmall icon={<BusIcon />} title="Select a Bus" />
           <MobileInfoCardSmall icon={<SeatIcon />} title="Book a Seat" />
           <MobileInfoCardSmall icon={<PaymentIcon />} title="Make Payment" />
         </div>
 
-        
-        <div className="relative bg-mobile-dark-bg rounded-[24px] w-[280px] sm:w-[320px] h-[400px] sm:h-[480px] overflow-hidden flex items-center justify-center mb-6">
+        <div className="relative bg-mobile-dark-bg rounded-[24px] w-[280px] sm:w-[320px] h-[400px] sm:h-[480px] flex items-center justify-center">
           <img
             src={mobile}
             alt="Mobile app preview"
-            className="h-[90%] w-auto object-contain"
+            className="h-[90%] object-contain"
           />
         </div>
       </div>
