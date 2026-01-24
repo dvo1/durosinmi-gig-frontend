@@ -18,7 +18,8 @@ import {
   SettingsSidebarLogo,
   LogoutSidebarLogo,
 } from "../components/svg/wallet-icons";
-import type { PaymentCardData } from "../models/wallet";
+import type { PaymentCardData, Transaction } from "../models/wallet";
+import { TransactionTypeEnum, TransactionFilterEnum, type TransactionFilter } from "../enums";
 
 export const navItems: NavItemProps[] = [
   { label: "Move Freely", hasDropdown: true },
@@ -181,4 +182,78 @@ export const paymentCardsData: PaymentCardData[] = [
     time: "09:20am",
   },
 ];
+
+export const transactionsData: Transaction[] = [
+  {
+    id: 1,
+    title: "Penny Cars Payment",
+    date: "27 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.INCOME,
+  },
+  {
+    id: 2,
+    title: "Withdrawal",
+    date: "27 June 2023",
+    time: "3:00pm",
+    amount: 42000,
+    type: TransactionTypeEnum.WITHDRAWAL,
+  },
+  {
+    id: 3,
+    title: "Penny Cars Payment",
+    date: "27 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.INCOME,
+  },
+  {
+    id: 4,
+    title: "Penny Cars Payment",
+    date: "27 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.INCOME,
+  },
+  {
+    id: 5,
+    title: "Withdrawal",
+    date: "27 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.WITHDRAWAL,
+  },
+  {
+    id: 6,
+    title: "Penny Cars Payment",
+    date: "3 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.INCOME,
+  },
+  {
+    id: 7,
+    title: "Withdrawal",
+    date: "3 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.WITHDRAWAL,
+  },
+  {
+    id: 8,
+    title: "Penny Cars Payment",
+    date: "3 June 2023",
+    time: "3:00pm",
+    amount: 192000,
+    type: TransactionTypeEnum.INCOME,
+  },
+];
+
+export const filterOptions: { label: string; value: TransactionFilter }[] = [
+  { label: "All", value: TransactionFilterEnum.ALL },
+  { label: "Income", value: TransactionFilterEnum.INCOME },
+  { label: "Withdrawal", value: TransactionFilterEnum.WITHDRAWAL },
+];
+
 

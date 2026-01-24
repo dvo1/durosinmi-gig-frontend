@@ -38,7 +38,7 @@ const NewPaymentReceived = () => {
   }, []);
 
   return (
-    <div className="bg-white rounded-2xl p-6 mt-6">
+    <div className="bg-white rounded-2xl p-6 h-full flex flex-col justify-end">
       <h3 className="text-sm font-medium text-text-dark mb-4">New Payment Received</h3>
 
       <div

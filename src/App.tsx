@@ -10,7 +10,6 @@ import DashboardLayout from "./components/dashboard/dashboard-layout";
 import Wallet from "./pages/Wallet";
 
 
-// Landing Page Component
 const LandingPage = () => (
   <>
     <Navbar />

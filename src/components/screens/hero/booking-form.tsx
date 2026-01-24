@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../../ui/button";
 import {
   BusIcon,
@@ -9,6 +10,7 @@ import { TabEnum, DropdownEnum, type Tab, type Dropdown } from "../../../enums";
 import { terminals } from "../../../data";
 
 const BookingForm = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>(TabEnum.HIRE);
   const [tripType] = useState("one-way");
   const [adults, setAdults] = useState(1);
@@ -37,15 +39,7 @@ const BookingForm = () => {
   };
 
   const handleSearch = () => {
-    console.log({
-      activeTab,
-      tripType,
-      adults,
-      children,
-      departureTerminal,
-      arrivalTerminal,
-      departureDate,
-    });
+    navigate("/wallet");
   };
 
   return (

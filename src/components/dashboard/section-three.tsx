@@ -1,9 +1,11 @@
+import Transactions from "../screens/wallet-section-three/transactions";
+
 const SectionThree = () => {
   return (
-     <div className="bg-white rounded-2xl p-6 h-full">
-            <p className="text-sm text-text-muted">Transactions Placeholder</p>
-          </div>
-  )
-}
+    <div className="h-full">
+      <Transactions />
+    </div>
+  );
+};
 
-export default SectionThree
+export default SectionThree;

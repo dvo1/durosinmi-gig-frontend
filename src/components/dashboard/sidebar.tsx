@@ -1,11 +1,10 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { sidebarItems, sidebarLogoutItem } from "../../data";
 import {
   WalletPageLogo,
   ExposeFullSidebarIcon,
   CloseIcon,
 } from "../svg/wallet-icons";
-
 interface SidebarProps {
   isCollapsed: boolean;
   onToggle: () => void;
@@ -14,6 +13,8 @@ interface SidebarProps {
 }
 
 const Sidebar = ({ isCollapsed, onToggle, isMobileOpen, onMobileClose }: SidebarProps) => {
+const navigate = useNavigate();
+
   const location = useLocation();
 
   return (
@@ -40,7 +41,7 @@ const Sidebar = ({ isCollapsed, onToggle, isMobileOpen, onMobileClose }: Sidebar
       >
     
         <div className="relative flex items-center justify-center py-6">
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-center cursor-pointer " onClick={() => navigate('/')}>
             <WalletPageLogo />
           </div>
 

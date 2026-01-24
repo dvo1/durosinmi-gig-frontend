@@ -5,7 +5,9 @@ const SectionOne = () => {
   return (
     <div className="h-full flex flex-col">
       <AvailableBalance />
-      <NewPaymentReceived />
+      <div className="flex-1 flex flex-col mt-6">
+        <NewPaymentReceived />
+      </div>
     </div>
   );
 };
