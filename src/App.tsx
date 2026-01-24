@@ -9,7 +9,6 @@ import EnterprisePartner from "./components/landing-page/enterprise-partner";
 import DashboardLayout from "./components/dashboard/dashboard-layout";
 import Wallet from "./pages/Wallet";
 
-
 const LandingPage = () => (
   <>
     <Navbar />
@@ -25,10 +24,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-       
         <Route path="/" element={<LandingPage />} />
 
-       
         <Route element={<DashboardLayout />}>
           <Route path="/wallet" element={<Wallet />} />
           <Route path="/explore" element={<div>Explore Page</div>} />

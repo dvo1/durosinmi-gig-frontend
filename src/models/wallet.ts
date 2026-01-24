@@ -16,3 +16,21 @@ export interface Transaction {
   type: TransactionType;
 }
 
+export interface ApiResponse<T> {
+  statusCode: number;
+  statusMessage: string;
+  tokenClass: unknown | null;
+  data: T;
+  bankClass: unknown | null;
+  alertSetting: unknown | null;
+}
+
+
+export interface UserDetailsData {
+  firstName: string;
+  lastName: string;
+  apiKey: string;
+}
+
+
+export type UserDetailsResponse = ApiResponse<UserDetailsData>;

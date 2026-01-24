@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./sidebar";
-import { HamburgerIcon,} from "../svg/wallet-icons";
+import { HamburgerIcon } from "../svg/wallet-icons";
+import { DashboardInitializer } from "../dashboard-initializer";
 
 const DashboardLayout: React.FC = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -20,7 +21,8 @@ const DashboardLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-light-rose-bg">
+    <DashboardInitializer>
+      <div className="min-h-screen bg-light-rose-bg">
       {/* Mobile View */}
       <header className="fixed top-0 left-0 right-0 h-16 bg-white flex items-center justify-between px-4 z-30 lg:hidden">
         <button
@@ -51,7 +53,8 @@ const DashboardLayout: React.FC = () => {
           <Outlet />
         </div>
       </main>
-    </div>
+      </div>
+    </DashboardInitializer>
   );
 };
 

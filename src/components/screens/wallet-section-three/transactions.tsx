@@ -9,7 +9,9 @@ const Transactions = () => {
   const filteredTransactions = useMemo(() => {
     if (activeFilter === TransactionFilterEnum.ALL) return transactionsData;
     return transactionsData.filter((t) => t.type === activeFilter);
-  }, [activeFilter]);
+  }, [activeFilter, transactionsData]);
+
+  
 
   const groupedTransactions = useMemo(() => {
     const groups: { [key: string]: typeof transactionsData } = {};
