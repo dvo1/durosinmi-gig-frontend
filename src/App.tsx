@@ -6,8 +6,9 @@ import NextDestination from "./components/landing-page/next-destination";
 import MobileApp from "./components/landing-page/mobile-app";
 import Footer from "./components/landing-page/footer";
 import EnterprisePartner from "./components/landing-page/enterprise-partner";
-import DashboardLayout from "./components/dashboard/DashboardLayout";
+import DashboardLayout from "./components/dashboard/dashboard-layout";
 import Wallet from "./pages/Wallet";
+
 
 // Landing Page Component
 const LandingPage = () => (

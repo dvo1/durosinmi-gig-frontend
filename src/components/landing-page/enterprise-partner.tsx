@@ -1,4 +1,4 @@
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import enterpriseImg from "../../assets/images/enterprise.png";
 
 const EnterprisePartner = () => {

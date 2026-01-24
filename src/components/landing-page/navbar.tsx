@@ -5,8 +5,8 @@ import {
   HamburgerIcon,
   CloseIcon,
 } from "../svg/navbar-icons";
-import { Button } from "../ui/Button";
-import type { NavItemProps } from "../../models/Navbar";
+import { Button } from "../ui/button";
+import type { NavItemProps } from "../../models/navbar";
 import { navItems } from "../../data";
 
 const NavItem = ({ label, hasDropdown = false, onClick }: NavItemProps) => (

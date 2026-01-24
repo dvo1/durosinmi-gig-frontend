@@ -34,3 +34,13 @@ lerna-debug.log*
 
 # Misc
 *.bak
+
+
+
+
+
+
+
+
+.claude/
+

@@ -100,15 +100,17 @@ export const LogoutSidebarLogo = () => (
 )
 
 export const WithdrawIcon = () => (
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="30" height="30" rx="4" fill="#1D1F2C"/>
-</svg>
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="30" height="30" rx="4" fill="#1D1F2C"/>
+    <path d="M18 12L12 18M12 18L12 13M12 18L17 18" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
 )
 
 export const TransferIcon = () => (
-<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="30" height="30" rx="4" fill="#F6DDCB"/>
-</svg>
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="30" height="30" rx="4" fill="#F6DDCB"/>
+    <path d="M12 18L18 12M18 12L18 17M18 12L13 12" stroke="#1D1F2C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
 )
 
 export const WalletCarIcon = () => (

@@ -1,5 +1,5 @@
-import type { Terminal } from "../models/Hero";
-import type { NavItemProps } from "../models/Navbar";
+import type { Terminal } from "../models/hero";
+import type { NavItemProps } from "../models/navbar";
 import type { FooterSection } from "../models/footer";
 import type { SidebarItem } from "../models/sidebar";
 
@@ -18,6 +18,7 @@ import {
   SettingsSidebarLogo,
   LogoutSidebarLogo,
 } from "../components/svg/wallet-icons";
+import type { PaymentCardData } from "../models/wallet";
 
 export const navItems: NavItemProps[] = [
   { label: "Move Freely", hasDropdown: true },
@@ -145,4 +146,39 @@ export const sidebarLogoutItem: SidebarItem = {
   path: "/logout",
   icon: LogoutSidebarLogo,
 };
+
+
+
+export const paymentCardsData: PaymentCardData[] = [
+  {
+    id: 1,
+    companyName: "Penny Cars",
+    amount: 24000,
+    time: "12:15am",
+  },
+  {
+    id: 2,
+    companyName: "Ololade Cars",
+    amount: 24000,
+    time: "12:15am",
+  },
+  {
+    id: 3,
+    companyName: "Ojo Motors",
+    amount: 18000,
+    time: "11:30am",
+  },
+  {
+    id: 4,
+    companyName: "Swift Rides",
+    amount: 32000,
+    time: "10:45am",
+  },
+  {
+    id: 5,
+    companyName: "City Express",
+    amount: 15000,
+    time: "09:20am",
+  },
+];
 
