@@ -8,9 +8,9 @@ interface DashboardInitializerProps {
 export const DashboardInitializer = ({
   children,
 }: DashboardInitializerProps) => {
-  // This hook fetches user details and stores API key in Zustand
-  const { isLoading, isError } = useUserDetails();
-
+  
+  const { isLoading, isError, } = useUserDetails();
+ 
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">

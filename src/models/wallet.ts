@@ -34,3 +34,31 @@ export interface UserDetailsData {
 
 
 export type UserDetailsResponse = ApiResponse<UserDetailsData>;
+
+export interface WalletHistoryItem {
+  id: number;
+  amount: string;
+  amountColour: string;
+  balance: string;
+  createdBy: string;
+  createdDate: string;
+  currency: string;
+  date: string;
+  isDeleted: boolean;
+  modifiedBy: string | null;
+  modifiedDate: string;
+  name: string | null;
+  paymentReference: string;
+  reference: string;
+  status: string | null;
+  transType: string;
+  transactionDesc: string;
+  walletId: number;
+}
+
+export type WalletHistoryResponse = ApiResponse<WalletHistoryItem[]>;
+
+export interface SectionThreeProps {
+  transactions: WalletHistoryItem[];
+  isLoading: boolean;
+}

@@ -1,9 +1,12 @@
+import type { SectionThreeProps } from "../../models/wallet";
 import Transactions from "../screens/wallet-section-three/transactions";
 
-const SectionThree = () => {
+
+
+const SectionThree = ({ transactions, isLoading }: SectionThreeProps) => {
   return (
     <div className="h-full">
-      <Transactions />
+      <Transactions transactions={transactions} isLoading={isLoading} />
     </div>
   );
 };

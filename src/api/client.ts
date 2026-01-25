@@ -10,7 +10,7 @@ export const apiClient = axios.create({
   },
 });
 
-// Request interceptor to add API key to protected routes
+
 apiClient.interceptors.request.use((config) => {
   const apiKey = useAuthStore.getState().apiKey;
 

@@ -1,8 +1,15 @@
+import { useState } from "react";
 import SectionOne from "../components/dashboard/section-one";
 import SectionThree from "../components/dashboard/section-three";
 import SectionTwo from "../components/dashboard/section-two";
+import { useWalletHistory } from "../hooks/use-wallet-history";
 
 const Wallet: React.FC = () => {
+  const [page] = useState(1);
+  const { data, isLoading } = useWalletHistory(page);
+
+  const transactions = data?.data ?? [];
+
   return (
     <div>
       <h1 className="text-3xl font-semibold font-secondary  text-text-dark mb-2">
@@ -22,7 +29,7 @@ const Wallet: React.FC = () => {
         </div>
 
         <div className="h-full">
-          <SectionThree />
+          <SectionThree transactions={transactions} isLoading={isLoading} />
         </div>
       </div>
     </div>
