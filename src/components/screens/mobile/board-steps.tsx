@@ -15,7 +15,7 @@ const BoardSteps = () => {
             <span className="text-white text-sm">{step}</span>
           </div>
           {index < steps.length - 1 && (
-            <div className="w-px h-16 bg-gray-600 ml-[3px]" />
+            <div className="h-20 ml-[3px] border-l-2 border-dotted border-gray-600" />
           )}
         </div>
       ))}
