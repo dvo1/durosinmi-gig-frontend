@@ -46,7 +46,7 @@ const NextDestination: React.FC = () => {
   }, []);
 
   return (
-    <section className="pt-16 md:pt-20 overflow-hidden bg-light-rose-bg">
+    <section className="pt-16 md:pt-20 overflow-hidden bg-gray-100">
 
       <div className="max-w-[660px] mx-auto px-4">
         <p className="font-secondary text-center font-bold text-2xl md:text-[40px] text-text-dark mb-10 md:mb-14">

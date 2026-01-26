@@ -10,7 +10,7 @@ const MobileApp = () => {
   const [activeTab, setActiveTab] = useState<EnumTab>(MobileEnumTab.BOOKINGS);
 
   return (
-    <section className="bg-light-rose-bg py-16 pb-40">
+    <section className="bg-gray-100 py-16 pb-40">
       <div className="max-w-[660px] mx-auto px-4">
         <p className="font-secondary text-center font-bold text-2xl md:text-[40px] text-text-dark mb-10 md:mb-14">
           Get new experience of our new customer Mobile App

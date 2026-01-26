@@ -1,4 +1,4 @@
-import heroBg from "../../assets/bg.svg";
+import heroBg from "../../assets/images/bg.png";
 import BookingForm from "../screens/hero/booking-form";
 
 const Hero = () => {

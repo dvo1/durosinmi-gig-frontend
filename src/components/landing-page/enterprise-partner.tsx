@@ -3,7 +3,7 @@ import enterpriseImg from "../../assets/images/enterprise.png";
 
 const EnterprisePartner = () => {
   return (
-    <section className="bg-[#F5F7FA] py-16 md:py-24">
+    <section className="bg-gray-100 py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
   
