@@ -9,7 +9,7 @@ const Wallet: React.FC = () => {
   const [page] = useState(1);
   const { data, isLoading } = useWalletHistory(page);
   const {data: userData, isLoading: userDataIsLoading} = useUserDetails();
-  console.log(userData?.data)
+  // console.log(userData?.data)
 
   const transactions = data?.data ?? [];
   const userDetails = userData?.data

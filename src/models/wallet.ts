@@ -73,4 +73,10 @@ export interface TransactionListProps {
   className?: string;
 }
 
+export interface CardBalanceAndMonthlyIncomeProps {
+  firstName?: string;
+  lastName?: string;
+  isLoading?: boolean;
+}
+
 

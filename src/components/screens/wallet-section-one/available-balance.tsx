@@ -3,6 +3,8 @@ import { WithdrawIcon, TransferIcon } from "../../svg/wallet-icons";
 import SpendingProgress from "../../ui/spending-progress";
 
 
+// Mock data - API endpoints not provided for balance/spending data
+const MOCK_BALANCE = 234000000;
 const spendingData = {
   income: 700000,
   withdrawal: 300000,
@@ -17,7 +19,7 @@ const AvailableBalance = () => {
       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-8 h-8 bg-light-rose-bg rounded-full" />
       <div className="pb-6">
         <p className="text-sm text-text-muted mb-2">Available Balance</p>
-        <h2 className="text-3xl font-bold text-text-dark">{formatCurrency(234000000)}</h2>
+        <h2 className="text-3xl font-bold text-text-dark">{formatCurrency(MOCK_BALANCE)}</h2>
 
         <div className="flex gap-4 mt-4">
           <button className="flex flex-col items-center gap-1 cursor-pointer">

@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./sidebar";
 import { HamburgerIcon } from "../svg/wallet-icons";
 import { DashboardInitializer } from "../dashboard-initializer";
+import ErrorBoundary from "../error-boundary";
 
 const DashboardLayout: React.FC = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -50,7 +51,9 @@ const DashboardLayout: React.FC = () => {
         }`}
       >
         <div className="p-4 md:p-6 lg:p-8 ">
-          <Outlet />
+          <ErrorBoundary>
+            <Outlet />
+          </ErrorBoundary>
         </div>
       </main>
       </div>

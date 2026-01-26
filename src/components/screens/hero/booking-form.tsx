@@ -12,7 +12,6 @@ import { terminals } from "../../../data";
 const BookingForm = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>(TabEnum.HIRE);
-  const [tripType] = useState("one-way");
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(1);
   const [departureTerminal, setDepartureTerminal] = useState(terminals[0]);

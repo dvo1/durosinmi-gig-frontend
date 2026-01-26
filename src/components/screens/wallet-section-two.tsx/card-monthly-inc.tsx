@@ -2,12 +2,13 @@ import { formatCurrency } from '../../../utils/helpers'
 import { LeftArrowIcon, RightArrowIcon } from '../../svg/wallet-icons'
 import abstracts from '../../../assets/images/abstracts.png'
 import CardBalanceSkeleton from '../../skeletons/card-balance-skeleton'
+import type { CardBalanceAndMonthlyIncomeProps } from '../../../models/wallet';
 
-interface CardBalanceAndMonthlyIncomeProps {
-  firstName?: string;
-  lastName?: string;
-  isLoading?: boolean;
-}
+// Mock data - i did this because API endpoinmtnts were not provided for card balance/monthly income
+const MOCK_CARD_BALANCE = 15309430;
+const MOCK_MONTHLY_INCOME = 204000;
+
+
 
 const CardBalanceAndMonthlyIncome = ({
   firstName,
@@ -91,7 +92,7 @@ const CardBalanceAndMonthlyIncome = ({
       <section className='mt-4'>
         <p className='text-text-dark text-[12px] '>Card Balance</p>
         <div className='flex items-center justify-between'>
-          <p className='text-text-dark text-[24px] font-semibold font-secondary'>{formatCurrency(15309430)}</p>
+          <p className='text-text-dark text-[24px] font-semibold font-secondary'>{formatCurrency(MOCK_CARD_BALANCE)}</p>
           <div className='flex gap-2'>
             <RightArrowIcon />
             <LeftArrowIcon />
@@ -112,7 +113,7 @@ const CardBalanceAndMonthlyIncome = ({
         </button>
       </div>
       <div className='flex items-center justify-between mt-3'>
-        <p className='text-text-dark text-[24px] font-bold font-secondary'>{formatCurrency(204000)}</p>
+        <p className='text-text-dark text-[24px] font-bold font-secondary'>{formatCurrency(MOCK_MONTHLY_INCOME)}</p>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M3 17L9 11L13 15L21 7" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
