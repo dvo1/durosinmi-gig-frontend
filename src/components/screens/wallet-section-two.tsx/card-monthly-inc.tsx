@@ -1,8 +1,24 @@
 import { formatCurrency } from '../../../utils/helpers'
 import { LeftArrowIcon, RightArrowIcon } from '../../svg/wallet-icons'
 import abstracts from '../../../assets/images/abstracts.png'
+import CardBalanceSkeleton from '../../skeletons/card-balance-skeleton'
 
-const CardBalanceAndMonthlyIncome = () => {
+interface CardBalanceAndMonthlyIncomeProps {
+  firstName?: string;
+  lastName?: string;
+  isLoading?: boolean;
+}
+
+const CardBalanceAndMonthlyIncome = ({
+  firstName,
+  lastName,
+  isLoading,
+}: CardBalanceAndMonthlyIncomeProps) => {
+  if (isLoading) {
+    return <CardBalanceSkeleton />;
+  }
+
+  const fullName = firstName && lastName ? `${firstName} ${lastName}` : "---";
   return (
      <div className="h-full flex flex-col">
     <div className='bg-white rounded-2xl p-6'>
@@ -60,7 +76,7 @@ const CardBalanceAndMonthlyIncome = () => {
               <p className='text-[rgba(255,255,255,0.6)] text-[12px] font-extralight mb-1 '>Card Number</p>  
               <p className='text-white text-[24px] '>**** **** 2310 5411</p>  
             </div>
-              <p className='text-white text-[24px] '>Olaribigbe Kuti</p>  
+              <p className='text-white text-[24px] '>{fullName}</p>  
 
                <div className='mt-4'>
               <p className='text-[rgba(255,255,255,0.6)] text-[12px] font-extralight mb-1 '>Expiry Date</p>  

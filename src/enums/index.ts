@@ -30,3 +30,8 @@ export const TransactionFilterEnum = {
   WITHDRAWAL: "withdrawal",
 } as const;
 export type TransactionFilter = (typeof TransactionFilterEnum)[keyof typeof TransactionFilterEnum];
+
+export const TransactionTypeApiEnum = {
+  CREDIT: "Credit",
+  DEBIT: "Debit",
+} as const;

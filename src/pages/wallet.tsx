@@ -3,12 +3,16 @@ import SectionOne from "../components/dashboard/section-one";
 import SectionThree from "../components/dashboard/section-three";
 import SectionTwo from "../components/dashboard/section-two";
 import { useWalletHistory } from "../hooks/use-wallet-history";
+import { useUserDetails } from "../hooks/use-user-details";
 
 const Wallet: React.FC = () => {
   const [page] = useState(1);
   const { data, isLoading } = useWalletHistory(page);
+  const {data: userData, isLoading: userDataIsLoading} = useUserDetails();
+  console.log(userData?.data)
 
   const transactions = data?.data ?? [];
+  const userDetails = userData?.data
 
   return (
     <div>
@@ -25,7 +29,7 @@ const Wallet: React.FC = () => {
         </div>
 
         <div className="h-full">
-          <SectionTwo />
+          <SectionTwo userDetails = {userDetails} userDetailsLoading={userDataIsLoading}  />
         </div>
 
         <div className="h-full">

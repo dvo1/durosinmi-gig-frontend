@@ -1,5 +1,7 @@
+import { useEffect, useRef, type ReactNode } from "react";
 import { useUserDetails } from "../hooks/use-user-details";
-import type { ReactNode } from "react";
+import { useAuthStore } from "../stores/auth-store";
+import { toast } from "sonner";
 
 interface DashboardInitializerProps {
   children: ReactNode;
@@ -8,8 +10,19 @@ interface DashboardInitializerProps {
 export const DashboardInitializer = ({
   children,
 }: DashboardInitializerProps) => {
-  
-  const { isLoading, isError, } = useUserDetails();
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const hasInitialized = useRef(false);
+
+  const { data, isLoading, isError } = useUserDetails();
+
+  useEffect(() => {
+    if (data?.data && !hasInitialized.current) {
+      const { apiKey, firstName, lastName } = data.data;
+      setAuth(apiKey, { firstName, lastName });
+      toast.success(`Welcome, ${firstName}!`);
+      hasInitialized.current = true;
+    }
+  }, [data, setAuth]);
  
   if (isLoading) {
     return (

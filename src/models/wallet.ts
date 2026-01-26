@@ -61,4 +61,16 @@ export type WalletHistoryResponse = ApiResponse<WalletHistoryItem[]>;
 export interface SectionThreeProps {
   transactions: WalletHistoryItem[];
   isLoading: boolean;
+};
+
+export interface GroupedTransactions {
+  [key: string]: WalletHistoryItem[];
 }
+
+export interface TransactionListProps {
+  groupedTransactions: GroupedTransactions;
+  isEmpty: boolean;
+  className?: string;
+}
+
+
